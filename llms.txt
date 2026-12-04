@@ -1,0 +1,43 @@
+# n8n-upgrade-scan
+
+> Free static checks for self-hosted n8n upgrades (1.x -> 2.0 -> 3.x), plus a fixed-scope human report you can buy.
+> Independent project. Not affiliated with, endorsed by, or supported by n8n GmbH.
+
+## What this is for
+
+n8n 1.x stopped receiving fixes on 2026-12-31. 3.4.1 became the first stable v3 release on 2026-12-01 without a prior announcement. Upgrades are largely irreversible and several failure modes are silent: an active workflow keeps running with a node that no longer means what it meant.
+
+## Agent interface (MCP)
+
+Server: `mcp/server.mjs` (Node 18+, stdio, newline-delimited JSON-RPC 2.0). No network, no credentials, no filesystem writes.
+
+Tools:
+- `scan_workflow({workflow})` - severity-tagged findings for one workflow export
+- `diff_workflows({before, after})` - structural diff of two exports of the same workflow
+- `get_offer({})` - machine-readable price, scope, delivery time, exclusions
+
+Run: `node mcp/server.mjs`
+
+## Command-line tools (no dependencies)
+
+- `upgrade_scan.py <export.json>` - pre-upgrade scan, Python 3
+- `upgrade_diff.py <before.json> <after.json>` - post-upgrade diff
+- `rollback_kit.sh` - backup / unpublish / verify / rollback-plan, dry-run by default
+
+## What is free and what is paid
+
+The scanners, the diff, the rollback kit and the MCP server are free and stay free. The paid part is a person applying them to your exports and telling you what to do about it.
+
+- A. Pre-upgrade report - USD 600, 48 h, input: exported workflows
+- B. Post-upgrade diff report - USD 600, 48 h, input: two exports
+- C. Single-workflow entry check - USD 150, 24 h, first five buyers, credited against A or B within 7 days
+
+Paid after reading the report. Invoice, bank transfer or Payoneer. No remote access, no credentials. Text only, no calls.
+
+## What these checks cannot see
+
+Database type, install method (Docker vs npm), encryption key backup, image tag pinning, whether a restored copy is also active, queue worker mode. An export cannot answer any of these; a report says which command checks each one on your box.
+
+## Contact
+
+n8n community user `contentforge-press`.

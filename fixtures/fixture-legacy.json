@@ -1,0 +1,16 @@
+{
+  "name": "legacy reconciliation (synthetic)",
+  "nodes": [
+    {"name": "Start", "type": "n8n-nodes-base.start", "parameters": {}},
+    {"name": "Cron", "type": "n8n-nodes-base.cron", "parameters": {"triggerTimes": {"item": [{"mode": "everyHour"}]}}},
+    {"name": "Function", "type": "n8n-nodes-base.function", "parameters": {"functionCode": "return items;"}},
+    {"name": "Item Lists", "type": "n8n-nodes-base.itemLists", "parameters": {"operation": "splitOutItems"}},
+    {"name": "Code env", "type": "n8n-nodes-base.code", "parameters": {"jsCode": "const token = $env.SHOP_TOKEN;\nconst base = process.env.API_HOST;\nreturn [{json:{token, base}}];"}},
+    {"name": "Code paired item", "type": "n8n-nodes-base.code", "parameters": {"jsCode": "const pair = $getPairedItem(0);\nawait fetch('https://api.example.com/x');\nreturn [{json:pair}];"}},
+    {"name": "Code evaluate", "type": "n8n-nodes-base.code", "parameters": {"jsCode": "const v = $evaluateExpression('{{ $json.id }}');\nreturn [{json:{v}}];"}},
+    {"name": "Command", "type": "n8n-nodes-base.executeCommand", "parameters": {"command": "ls -la"}},
+    {"name": "Local file", "type": "n8n-nodes-base.localFileTrigger", "parameters": {"path": "/tmp"}},
+    {"name": "HTTP Tool", "type": "n8n-nodes-base.httpRequestTool", "parameters": {}}
+  ],
+  "connections": {}
+}

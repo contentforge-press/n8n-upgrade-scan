@@ -1,0 +1,10 @@
+{
+  "name": "idempotency gate (synthetic, should scan clean)",
+  "nodes": [
+    {"name": "Webhook", "type": "n8n-nodes-base.webhook", "parameters": {"path": "idem", "responseMode": "responseNode"}},
+    {"name": "Fingerprint", "type": "n8n-nodes-base.code", "parameters": {"jsCode": "// NOTE: never use require('crypto') here, the isolated runner has no modules.\n// process.env is also unavailable inside Code from 2.0 on.\nfunction fnv1a(str) {\n  let h = 0x811c9dc5;\n  for (let i = 0; i < str.length; i++) {\n    h ^= str.charCodeAt(i);\n    h = Math.imul(h, 0x01000193) >>> 0;\n  }\n  return h.toString(16).padStart(8, '0');\n}\nreturn $input.all().map(i => ({ json: { key: fnv1a(JSON.stringify(i.json)) } }));"}},
+    {"name": "Is duplicate", "type": "n8n-nodes-base.if", "parameters": {}},
+    {"name": "Respond", "type": "n8n-nodes-base.respondToWebhook", "parameters": {}}
+  ],
+  "connections": {}
+}

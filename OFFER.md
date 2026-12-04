@@ -2,7 +2,7 @@
 
 The tools in this repo are free and will stay free. They tell you **what** will break and **what** changed. The paid part is applying them to your exports and telling you what to do about it.
 
-## Two fixed-scope jobs
+## Three fixed-scope jobs
 
 **A. Pre-upgrade report — USD 600, 48 h**
 
@@ -19,6 +19,14 @@ You send: one export from before the upgrade and one from after.
 You get back: nodes gone, nodes added, type changes, typeVersion bumps, changed parameter keys, connection changes, active-state flips — plus which of them change behaviour versus configuration, and what to re-test first.
 
 This one exists because a green workflow after an upgrade proves nothing. The node survived; the meaning may not have.
+
+**C. Single-workflow entry check — USD 150, 24 h, first five buyers only**
+
+Same method, one workflow, one page of output: what breaks, what is already broken silently, and whether the rest of your instance is worth a full report.
+
+Why this exists: A and B assume you already believe the method works. Most people do not, and should not, from a stranger's README. C is the cheap way to find out. It is not a discount and not a teaser — it is one workflow done properly.
+
+If you go on to A or B within 7 days, the 150 is credited in full. Five buyers, because one person doing this has five slots, not fifty. When they are gone the price goes back to 600.
 
 ## How it works
 

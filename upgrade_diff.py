@@ -142,7 +142,7 @@ def main():
         for n in d["added"]:
             print(f"    node added: {n}")
         for n, t1, t2 in d["type_changed"]:
-            print(f"    type changed: {n}  {t1} -> {t2}   <- most dangerous: parameter meaning usually changes with it")
+            print(f"    type changed: {n}  {t1} -> {t2}   <- most dangerous, parameter meaning usually changes with it")
         for n, v1, v2 in d["typeversion_changed"]:
             print(f"    typeVersion: {n}  {v1} -> {v2}")
         for n, keys in d["params_changed"]:

@@ -1,0 +1,15 @@
+name: 'n8n upgrade scan'
+description: 'Static pre-upgrade check for an exported n8n workflow. Fails the step when high findings are present.'
+author: 'contentforge-press'
+branding:
+  icon: 'alert-triangle'
+  color: 'orange'
+inputs:
+  workflow:
+    description: 'Path to the exported workflow JSON'
+    required: true
+runs:
+  using: 'composite'
+  steps:
+    - shell: bash
+      run: node "${{ github.action_path }}/cli.mjs" scan "${{ inputs.workflow }}"
